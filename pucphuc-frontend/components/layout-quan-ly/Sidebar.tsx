@@ -25,22 +25,22 @@ export default function Sidebar({ role, collapsed, setCollapsed }: SidebarProps)
       className={`${
         collapsed ? "w-20" : "w-64"
       } h-screen fixed top-0 left-0 flex flex-col transition-all duration-300
-         bg-gradient-to-b from-blue-400 via-blue-400 to-blue-700 text-white shadow-lg`}
+         shadow-lg`}
     >
       {/* Collapse/Expand button */}
       <button
         onClick={() => setCollapsed(!collapsed)}
-        className="cursor-pointer absolute -right-4 top-4 w-8 h-8 bg-white text-blue-900 rounded-full flex items-center justify-center shadow-md hover:bg-blue-100 transition-all duration-300"
+        className="cursor-pointer absolute -right-4 top-4 w-8 h-8 bg-white text-blue-600 rounded-full flex items-center justify-center shadow-md hover:bg-blue-100 transition-all duration-300"
       >
         <Columns2 />
       </button>
 
       {/* Logo */}
       <div className={`flex items-center gap-3 px-4 py-4 ${collapsed ? "justify-center" : ""}`}>
-        <div className="w-11 h-11 rounded-full bg-gradient-to-tr from-blue-400 via-blue-500 to-blue-600 flex items-center justify-center shadow-md">
-          <img className="w-10 h-10 rounded-full object-cover" src="/logo.png" alt="Logo" />
+        <div className="w-11 h-11 rounded-full  flex items-center justify-center shadow-md">
+          <img className="w-10 h-10 rounded-full object-cover" src="/logo_pucphuc.png" alt="Logo" />
         </div>
-        {!collapsed && <span className="text-lg font-semibold">Nhựt Tân Store</span>}
+        {!collapsed && <span className="text-lg font-semibold">PucPhuc</span>}
       </div>
 
       {/* Menu */}
@@ -54,7 +54,7 @@ export default function Sidebar({ role, collapsed, setCollapsed }: SidebarProps)
               onClick={() => setActive(item.href)} // 🔹 khi click set active
               className={`flex items-center gap-3 px-4 py-3 rounded text-sm font-medium
                          transition-all duration-200
-                         ${isActive ? "bg-gradient-to-r from-blue-600 via-blue-500 to-blue-400 shadow-lg" : "hover:bg-gradient-to-r hover:from-blue-600 hover:via-blue-500 hover:to-blue-400"}
+                         ${isActive ? "bg-gradient-to-r  shadow-lg" : "hover:bg-gradient-to-r hover:from-gray-50 hover:via-gray-500 hover:to-gray-400"}
                          ${collapsed ? "justify-center" : ""}`}
             >
               {item.icon}
@@ -64,12 +64,7 @@ export default function Sidebar({ role, collapsed, setCollapsed }: SidebarProps)
         })}
       </nav>
 
-      {/* Footer */}
-      {!collapsed && (
-        <div className="text-gray-200 text-xs px-4 py-2 text-center">
-          © 2025 Nhựt Tân Store
-        </div>
-      )}
+
     </aside>
   );
 }

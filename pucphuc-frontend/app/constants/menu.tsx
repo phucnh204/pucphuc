@@ -24,9 +24,9 @@ export const commonMenu: MenuItem[] = [
   
   { name: "Quản lý sản phẩm", href: "/pages/product", icon: <Laptop  size={20} /> },
   // { name: "Thông tin cá nhân", href: "/pages/profile", icon: <User size={20} /> },
-  { name: "Chăm sóc khách hàng", href: "/pages/customer", icon: <HatGlasses  size={20} /> },
-  { name: "Bài viết Facebook", href: "/pages/facebook", icon: <Facebook  size={20} /> },
-  { name: "Quản lý banner", href: "/pages/banner", icon: <BanIcon  size={20} /> },
+  // { name: "Chăm sóc khách hàng", href: "/pages/customer", icon: <HatGlasses  size={20} /> },
+  // { name: "Bài viết Facebook", href: "/pages/facebook", icon: <Facebook  size={20} /> },
+  // { name: "Quản lý banner", href: "/pages/banner", icon: <BanIcon  size={20} /> },
   { name: "Quản lý danh mục", href: "/pages/category", icon: <Grid2x2Plus size={20} /> },
 ];
 

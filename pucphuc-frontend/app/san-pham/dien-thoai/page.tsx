@@ -8,6 +8,7 @@ import {
     MemoryStick,
     Battery,
     Camera,
+    Filter, ArrowUpDown
 } from "lucide-react";
 import {motion} from "framer-motion";
 import {Divider, Pagination, Select} from "antd";
@@ -37,7 +38,7 @@ export default function DienThoai() {
     //     isLoading,
     //     isError,
     // } = useProductsByCategory(categorySlug, page, limit);
-    const { data, isLoading, isError } = useProductsByCategory(
+    const {data, isLoading, isError} = useProductsByCategory(
         categorySlug,
         1,
         1000
@@ -104,7 +105,6 @@ export default function DienThoai() {
         updateOgTag("og:locale", "vi_VN");
 
     }, []);
-
 
 
     const normalizeName = (name: string) => name.toLowerCase();
@@ -212,30 +212,56 @@ export default function DienThoai() {
             {!isLoading && allProducts && (
                 <>
                     <section aria-label="Danh sách sản phẩm điện thoại">
-                        <div className="flex flex-wrap gap-4 p-4 ">
-                            <Select
-                                value={brandFilter}
-                                onChange={setBrandFilter}
-                                className="w-full sm:w-[200px] rounded-md border border-gray-300 bg-white px-3 py-2 text-gray-700 shadow-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-400 transition-all"
-                                options={[
-                                    { label: "Thương hiệu - Tất cả", value: "all" },
-                                    { label: "iPad", value: "ipad" },
-                                    { label: "iPhone", value: "iphone" },
-                                    { label: "Samsung", value: "samsung" },
-                                    { label: "OPPO", value: "oppo" },
-                                    { label: "Thương hiệu khác", value: "other" },
-                                ]}
-                            />
-                            <Select
-                                value={priceSort}
-                                onChange={setPriceSort}
-                                className="w-full sm:w-[200px] rounded-md border border-gray-300 bg-white px-3 py-2 text-gray-700 shadow-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-400 transition-all"
-                                options={[
-                                    { label: "Giá - Mặc định", value: "default" },
-                                    { label: "Giá thấp → cao", value: "asc" },
-                                    { label: "Giá cao → thấp", value: "desc" },
-                                ]}
-                            />
+                        <div className=" p-5">
+                            <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+
+
+
+                                {/* Filters */}
+                                <div className="flex flex-col sm:flex-row gap-4 w-full lg:w-auto">
+
+                                    {/* Brand Filter */}
+                                    <div className="flex flex-col gap-1 w-full sm:w-[220px]">
+                                        <label className="text-xs font-medium text-gray-500">
+                                            Thương hiệu
+                                        </label>
+                                        <Select
+                                            value={brandFilter}
+                                            onChange={setBrandFilter}
+                                            size="large"
+                                            className="custom-select"
+                                            options={[
+                                                { label: "Tất cả", value: "all" },
+                                                { label: "iPad", value: "ipad" },
+                                                { label: "iPhone", value: "iphone" },
+                                                { label: "Samsung", value: "samsung" },
+                                                { label: "OPPO", value: "oppo" },
+                                                { label: "Thương hiệu khác", value: "other" },
+                                            ]}
+                                        />
+                                    </div>
+
+                                    {/* Price Sort */}
+                                    <div className="flex flex-col gap-1 w-full sm:w-[220px]">
+                                        <label className="text-xs font-medium text-gray-500">
+                                            Sắp xếp giá
+                                        </label>
+                                        <Select
+                                            value={priceSort}
+                                            onChange={setPriceSort}
+                                            size="large"
+                                            suffixIcon={<ArrowUpDown className="w-4 h-4 text-gray-400" />}
+                                            className="custom-select"
+                                            options={[
+                                                { label: "Mặc định", value: "default" },
+                                                { label: "Giá thấp → cao", value: "asc" },
+                                                { label: "Giá cao → thấp", value: "desc" },
+                                            ]}
+                                        />
+                                    </div>
+
+                                </div>
+                            </div>
                         </div>
                         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
                             {paginatedProducts.length > 0 ? (
@@ -265,9 +291,10 @@ export default function DienThoai() {
                                     return (
                                         <motion.article
                                             key={`product-${p.id}`}
-                                            whileHover={{y: -6}}
-                                            transition={{type: "spring", stiffness: 200, damping: 15}}
-                                            className="group flex flex-col bg-white rounded shadow-md border border-gray-100 hover:shadow-2xl hover:border-blue-500/40 overflow-hidden transition-all duration-300"
+                                            whileHover={{y: -8}}
+                                            transition={{type: "spring", stiffness: 220, damping: 18}}
+                                            className="group flex flex-col bg-white rounded-2xl border border-gray-100
+  hover:border-orange-500/50 hover:shadow-2xl transition-all duration-300 overflow-hidden"
                                             itemScope
                                             itemType="https://schema.org/Product"
                                         >
@@ -275,50 +302,72 @@ export default function DienThoai() {
                                                 href={`/san-pham/${item.id}`}
                                                 aria-label={`Xem chi tiết ${p.name}`}
                                             >
-                                                {/* Ảnh với Alt text tối ưu */}
-                                                <div className="relative bg-gray-50">
+                                                {/* IMAGE */}
+                                                <div className="relative bg-gradient-to-b from-orange-50 to-white">
+
+
+
                                                     <img
                                                         src={p.image}
-                                                        alt={`${p.name} - Điện thoại chính hãng giá rẻ`}
+                                                        alt={`${p.name} - Chính hãng giá tốt`}
                                                         title={p.name}
-                                                        className="w-full h-52 object-contain p-6 transform group-hover:scale-105 transition-transform duration-500 ease-out"
+                                                        className="w-full h-52 object-contain p-6 transform group-hover:scale-110 transition-transform duration-500 ease-out"
                                                         loading="lazy"
                                                         itemProp="image"
                                                     />
                                                 </div>
 
-                                                {/* Nội dung */}
+                                                {/* CONTENT */}
                                                 <div className="flex flex-col justify-between flex-1 p-4">
+
+                                                    {/* Tên sản phẩm */}
                                                     <h3
-                                                        className="text-gray-900 font-semibold text-sm md:text-base mb-2 line-clamp-2 group-hover:text-blue-600 transition-colors duration-200"
+                                                        className="text-gray-800 font-semibold text-sm md:text-base mb-2 line-clamp-2 group-hover:text-orange-600 transition-colors"
                                                         itemProp="name"
                                                     >
                                                         {p.name}
                                                     </h3>
 
-                                                    {/* Giá với structured data */}
-                                                    <div className="flex items-center gap-2 mb-2" itemProp="offers"
-                                                         itemScope itemType="https://schema.org/Offer">
-                                                        <p className="text-blue-600 font-bold text-lg" itemProp="price"
-                                                           content={item.price.toString()}>
+                                                    {/* Giá */}
+                                                    <div
+                                                        className="flex items-center gap-2 mb-2"
+                                                        itemProp="offers"
+                                                        itemScope
+                                                        itemType="https://schema.org/Offer"
+                                                    >
+                                                        <p
+                                                            className="text-orange-600 font-bold text-lg"
+                                                            itemProp="price"
+                                                            content={item.price.toString()}
+                                                        >
                                                             {p.price}
                                                         </p>
+
+                                                        {p.oldPrice && (
+                                                            <span className="text-gray-400 text-sm line-through">
+            {p.oldPrice}
+          </span>
+                                                        )}
+
                                                         <meta itemProp="priceCurrency" content="VND"/>
                                                         <link itemProp="availability"
                                                               href="https://schema.org/InStock"/>
                                                     </div>
 
-                                                    {/* Chi tiết */}
+                                                    {/* Thông số */}
                                                     {(p.details ?? []).length > 0 && (
-                                                        <ul className="text-xs text-gray-600 mb-2 space-y-1">
-                                                            {p.details?.slice(0, 3).map((d, idx) => (
+                                                        <ul className="text-[10px] text-gray-600 mb-3 space-y-1">
+                                                            {p.details?.slice(0, 2).map((d, idx) => (
                                                                 <li
                                                                     key={`${d.attribute_name}-${idx}`}
                                                                     className="flex items-center gap-1"
                                                                 >
-                                  <span>
-                                    {d.attribute_name}: {d.attribute_value}
-                                  </span>
+              <span className="text-gray-500">
+                {d.attribute_name}:
+              </span>
+                                                                    <span className="font-medium text-gray-700">
+                {d.attribute_value}
+              </span>
                                                                 </li>
                                                             ))}
                                                         </ul>
@@ -327,8 +376,8 @@ export default function DienThoai() {
                                                     {/* Quà tặng */}
                                                     {p.gift && (
                                                         <div
-                                                            className="text-xs bg-blue-50 border border-blue-100 text-blue-600 px-2 py-1 rounded-md inline-flex items-center gap-1">
-                                                            <Gift size={13} aria-hidden="true"/> {p.gift}
+                                                            className="text-xs bg-orange-50 border border-orange-200 text-orange-600 px-2 py-1 rounded-lg inline-flex items-center gap-1 w-fit">
+                                                            <Gift size={13}/> {p.gift}
                                                         </div>
                                                     )}
                                                 </div>
@@ -342,6 +391,7 @@ export default function DienThoai() {
                                 </p>
                             )}
                         </div>
+
                     </section>
 
                     <Divider/>

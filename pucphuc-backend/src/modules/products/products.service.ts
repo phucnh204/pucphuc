@@ -12,47 +12,7 @@ export class ProductService {
     private readonly categoryRepo: Repository<Category>,
   ) {}
 
-  //   async findAll() {
-  //   const BASE_URL = process.env.BASE_URL || 'https://nhuttanstore.com';
 
-  //   const products = await this.productRepo.find({
-  //     relations: ['category', 'brand', 'details', 'images', 'imported_by'],
-  //     where: { isActive: true },
-  //     order: { imported_at: 'DESC' },
-  //   });
-
-  //   const filtered = products.filter((p) => (p.quantity ?? 0) > 0);
-
-  //   return filtered.map((p) => {
-  //     const allImages = [
-  //       ...(p.image ? [{ url: `${BASE_URL}${p.image}`, is_main: true }] : []),
-  //       ...(p.images?.map((img) => ({ url: `${BASE_URL}${img.image}`, is_main: img.is_main })) ?? []),
-  //     ];
-
-  //     return {
-  //       id: p.id,
-  //       name: p.name,
-  //       price: Number(p.price),
-  //       old_price: Number(p.old_price),
-  //       discount: p.discount,
-  //       gift: p.gift ?? null,
-  //       gift_type: p.gift_type ?? null,
-  //       quantity: p.quantity,
-  //       imported_at: p.imported_at,
-  //       imported_by: p.imported_by
-  //         ? { id: p.imported_by.id, name: p.imported_by.username }
-  //         : null,
-  //       category: p.category ? { id: p.category.id, name: p.category.name } : null,
-  //       brand: p.brand ? { id: p.brand.id, name: p.brand.name } : null,
-  //       details:
-  //         p.details?.map((d) => ({
-  //           attribute_name: d.attribute_name,
-  //           attribute_value: d.attribute_value,
-  //         })) ?? [],
-  //       images: allImages.length > 0 ? allImages : [{ url: `${BASE_URL}/uploads/products/default.png`, is_main: true }],
-  //     };
-  //   });
-  // }
 
   async findByCategory(slug: string, page = 1, limit = 5) {
     if (limit < 1) return { total: 0, data: [] };
@@ -75,7 +35,8 @@ export class ProductService {
     });
 
     // Base URL backend
-    const BASE_URL = process.env.API_URL || 'http://localhost:8000';
+    const BASE_URL = process.env.API_URL;
+    // console.log(BASE_URL);
 
     const formattedProducts = products.map((p) => {
       // Tạo mảng allImages đầy đủ
@@ -126,7 +87,7 @@ export class ProductService {
   }
 
   async findOne(id: number) {
-    const BASE_URL = process.env.API_URL || 'http://localhost:8000';
+    const BASE_URL = process.env.API_URL ;
 
     const product = await this.productRepo.findOne({
       where: { id, isActive: true },

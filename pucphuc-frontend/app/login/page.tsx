@@ -56,7 +56,7 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-tr from-blue-50 to-blue-100 px-4">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-tr from-orange-50 to-orange-100 px-4">
       <div className="bg-white shadow-2xl w-full max-w-sm p-10 relative overflow-hidden ">
         {/* Background decor */}
         <div className="absolute -top-20 -right-20 w-72 h-72 bg-blue-100 rounded-full opacity-50 blur-3xl"></div>
@@ -65,11 +65,11 @@ export default function Login() {
         {/* Logo + Title */}
         <div className="flex flex-col items-center mb-8 relative z-10">
           <img
-            src="/logo.png"
-            alt="Nhựt Tân Store"
+            src="/logo_pucphuc.png"
+            alt="PucPhuc"
             className="w-24 h-24 object-contain rounded-full mb-4 shadow-lg"
           />
-          <h2 className="text-3xl font-extrabold text-gray-800 text-center">Nhựt Tân Store</h2>
+          {/*<h2 className="text-3xl font-extrabold text-gray-800 text-center">Nhựt Tân Store</h2>*/}
           <p className="text-gray-500 text-sm mt-1">Đăng nhập để tiếp tục</p>
         </div>
 
@@ -112,17 +112,14 @@ export default function Login() {
           <button
             onClick={handleLogin}
             disabled={loading}
-            className="w-full bg-gradient-to-r from-blue-600 to-blue-500 cursor-pointer text-white py-3  font-semibold flex items-center justify-center gap-2 hover:from-blue-700 hover:to-blue-600 active:scale-95 transition-all duration-200 disabled:opacity-70"
+            className="w-full bg-gradient-to-r from-orange-600 to-orange-500 cursor-pointer text-white py-3  font-semibold flex items-center justify-center gap-2 hover:from-orange-700 hover:to-orange-600 active:scale-95 transition-all duration-200 disabled:opacity-70"
           >
             {loading && <Loader2 className="animate-spin h-5 w-5" />}
             Đăng nhập
           </button>
         </div>
 
-        {/* Footer */}
-        <div className="mt-8 text-center text-gray-400 text-xs relative z-10">
-          © 2025 Nhựt Tân Store
-        </div>
+
       </div>
     </div>
   );

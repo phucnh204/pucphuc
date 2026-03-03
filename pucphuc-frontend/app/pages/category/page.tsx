@@ -277,40 +277,6 @@ export default function CategoryPage() {
     <CommonLayout role={role}>
       {contextHolder}
       <div className=" space-y-6">
-        {/* Statistics Cards */}
-        <Row gutter={16}>
-          <Col xs={24} sm={12} lg={6}>
-            <Card className="shadow-lg hover:shadow-xl transition-shadow">
-              <Statistic
-                title="Tổng danh mục"
-                value={stats.totalCategories}
-                prefix={<AppstoreOutlined className="text-blue-500" />}
-                valueStyle={{ color: '#3f8600' }}
-              />
-            </Card>
-          </Col>
-          <Col xs={24} sm={12} lg={6}>
-            <Card className="shadow-lg hover:shadow-xl transition-shadow">
-              <Statistic
-                title="Đang hoạt động"
-                value={stats.activeCategories}
-                prefix={<CheckCircleOutlined className="text-green-500" />}
-                valueStyle={{ color: '#10b981' }}
-              />
-            </Card>
-          </Col>
-          
-          <Col xs={24} sm={12} lg={6}>
-            <Card className="shadow-lg hover:shadow-xl transition-shadow">
-              <Statistic
-                title="Tổng sản phẩm"
-                value={stats.totalProducts}
-                prefix={<InboxOutlined className="text-purple-500" />}
-                valueStyle={{ color: '#8b5cf6' }}
-              />
-            </Card>
-          </Col>
-        </Row>
 
         {/* Main Content */}
         <Card className="shadow-lg">

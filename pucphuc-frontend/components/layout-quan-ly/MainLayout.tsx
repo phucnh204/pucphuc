@@ -10,7 +10,7 @@ interface LayoutProps {
 }
 
 export default function CommonLayout({ children, role }: LayoutProps) {
-  const [collapsed, setCollapsed] = useState(false);
+  const [collapsed, setCollapsed] = useState(true);
 
   return (
     <div className="flex min-h-screen">
@@ -24,7 +24,7 @@ export default function CommonLayout({ children, role }: LayoutProps) {
       >
         <Header role={role} />
         <main className="flex-1 p-4">{children}</main>
-        {/* <Footer /> */}
+
       </div>
     </div>
   );

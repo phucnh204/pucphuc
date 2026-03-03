@@ -34,19 +34,21 @@ export default function HomePage() {
         </h1>
 
 
-        <section aria-label="Danh mục Laptop">
-          <LapTop />
-        </section>
-
         <section aria-label="Danh mục Điện thoại">
           <DienThoai />
         </section>
 
-
-
-        <section aria-label="Danh mục Xe máy ô tô">
-          <XeMayOTo />
+        <section aria-label="Danh mục Laptop">
+          <LapTop />
         </section>
+
+
+
+
+
+        {/*<section aria-label="Danh mục Xe máy ô tô">*/}
+        {/*  <XeMayOTo />*/}
+        {/*</section>*/}
 
 
 

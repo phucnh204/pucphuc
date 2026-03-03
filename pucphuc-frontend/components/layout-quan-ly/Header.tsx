@@ -57,7 +57,7 @@ export default function Header({ role }: { role: "admin" | "staff" }) {
 
   return (
     <>
-      <header className="w-full sticky top-0 z-50 bg-gradient-to-r from-gray-200 to-gray-300 shadow-md border-b border-blue-400/20">
+      <header className="w-full sticky top-0 z-50  shadow-md border-b border-blue-400/20">
         <div className="max-w-7xl mx-auto px-6 flex justify-between items-center h-16">
           {/* LEFT */}
           <div className="flex flex-col ">

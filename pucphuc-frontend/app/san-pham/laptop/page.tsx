@@ -202,7 +202,7 @@ export default function LapTop() {
               onChange={setBrandFilter}
               className="w-full sm:w-[200px] rounded-md border border-gray-300 bg-white px-3 py-2 text-gray-700 shadow-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-400 transition-all"
               options={[
-                { label: "Hãng - Tất cả", value: "all" },
+                { label: "Thương hiệu - Tất cả", value: "all" },
                 { label: "MacBook", value: "macbook" },
                 { label: "Dell", value: "dell" },
                 { label: "HP", value: "hp" },
@@ -233,84 +233,93 @@ export default function LapTop() {
               "/uploads/products/default.png";
 
             return (
-              <motion.article
-                key={`laptop-${item.id}`}
-                whileHover={{ y: -5 }}
-                transition={{ type: "spring", stiffness: 200, damping: 15 }}
-                className="group bg-white rounded shadow-sm border border-gray-100 hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden"
-                itemScope
-                itemType="https://schema.org/Product"
-              >
-                <Link href={`/san-pham/${item.id}`}>
-                  {/* Image */}
-                  <div className="relative">
-                    <img
-                      src={mainImage}
-                      alt={`${item.name} - Laptop chính hãng giá rẻ`}
-                      title={item.name}
-                      className="w-full h-48 object-contain p-5 transform group-hover:scale-105 transition-transform duration-500"
-                      loading="lazy"
-                      itemProp="image"
-                    />
-                  </div>
+                <motion.article
+                    key={`laptop-${item.id}`}
+                    whileHover={{ y: -8 }}
+                    transition={{ type: "spring", stiffness: 220, damping: 18 }}
+                    className="group bg-white rounded-2xl border border-gray-100
+  hover:border-orange-500/50 hover:shadow-2xl
+  transition-all duration-300 flex flex-col overflow-hidden"
+                    itemScope
+                    itemType="https://schema.org/Product"
+                >
+                  <Link href={`/san-pham/${item.id}`}>
 
-                  {/* Content */}
-                  <div className="flex flex-col justify-between flex-1 p-4">
-                    <h3
-                      className="text-gray-900 font-semibold text-sm md:text-base mb-2 line-clamp-2 group-hover:text-blue-600 transition-colors"
-                      itemProp="name"
-                    >
-                      {item.name}
-                    </h3>
+                    {/* IMAGE */}
+                    <div className="relative bg-gradient-to-b from-orange-50 to-white">
 
-                    {/* Price */}
-                    <div
-                      className="flex items-center gap-2 mb-2"
-                      itemProp="offers"
-                      itemScope
-                      itemType="https://schema.org/Offer"
-                    >
-                      <p
-                        className="text-blue-600 font-bold text-lg"
-                        itemProp="price"
-                        content={item.price.toString()}
-                      >
-                        {item.price.toLocaleString("vi-VN")}₫
-                      </p>
-                      <meta itemProp="priceCurrency" content="VND" />
-                      <link
-                        itemProp="availability"
-                        href="https://schema.org/InStock"
+                      
+
+                      <img
+                          src={mainImage}
+                          alt={`${item.name} - Laptop chính hãng giá tốt`}
+                          title={item.name}
+                          className="w-full h-52 object-contain p-6 transform group-hover:scale-110 transition-transform duration-500"
+                          loading="lazy"
+                          itemProp="image"
                       />
                     </div>
 
-                    {/* Details */}
-                    {(item.details ?? []).length > 0 && (
-                      <ul className="text-xs text-gray-600 mb-2 space-y-1">
-                        {item.details
-                          ?.slice(0, 3)
-                          .map((d: any, idx: number) => (
-                            <li
-                              key={`${d.attribute_name}-${idx}`}
-                              className="flex items-center gap-1"
-                            >
-                              <span>
-                                {d.attribute_name}: {d.attribute_value}
-                              </span>
-                            </li>
-                          ))}
-                      </ul>
-                    )}
+                    {/* CONTENT */}
+                    <div className="flex flex-col justify-between flex-1 p-4">
 
-                    {/* Gift */}
-                    {item.gift && (
-                      <div className="text-xs bg-blue-50 border border-blue-100 text-blue-600 px-2 py-1 rounded-md inline-flex items-center gap-1">
-                        <Gift size={13} /> {item.gift}
+                      {/* Tên */}
+                      <h3
+                          className="text-gray-800 font-semibold text-sm md:text-base mb-2 line-clamp-2 group-hover:text-orange-600 transition-colors"
+                          itemProp="name"
+                      >
+                        {item.name}
+                      </h3>
+
+                      {/* Giá */}
+                      <div
+                          className="flex items-center gap-2 mb-2"
+                          itemProp="offers"
+                          itemScope
+                          itemType="https://schema.org/Offer"
+                      >
+                        <p
+                            className="text-orange-600 font-bold text-lg"
+                            itemProp="price"
+                            content={item.price.toString()}
+                        >
+                          {item.price.toLocaleString("vi-VN")}₫
+                        </p>
+
+
+
+                        <meta itemProp="priceCurrency" content="VND" />
+                        <link
+                            itemProp="availability"
+                            href="https://schema.org/InStock"
+                        />
                       </div>
-                    )}
-                  </div>
-                </Link>
-              </motion.article>
+
+                      {/* Thông số */}
+                      {(item.details ?? []).length > 0 && (
+                          <ul className="text-[10px] text-gray-600 mb-3 space-y-1">
+                            {item.details
+                                ?.slice(0, 2)
+                                .map((d: any, idx: number) => (
+                                    <li
+                                        key={`${d.attribute_name}-${idx}`}
+                                        className="flex justify-between"
+                                    >
+                <span className="text-gray-500">
+                  {d.attribute_name}
+                </span>
+                                      <span className="font-medium text-gray-700">
+                  {d.attribute_value}
+                </span>
+                                    </li>
+                                ))}
+                          </ul>
+                      )}
+
+
+                    </div>
+                  </Link>
+                </motion.article>
             );
           })}
         </div>
