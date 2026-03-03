@@ -105,75 +105,7 @@ export default function DienThoai() {
 
     }, []);
 
-    // SEO: Add structured data
-    // useEffect(() => {
-    //     if (products.length === 0) return;
-    //
-    //     // Breadcrumb Schema
-    //     const breadcrumbSchema = {
-    //         "@context": "https://schema.org",
-    //         "@type": "BreadcrumbList",
-    //         "itemListElement": [
-    //             {
-    //                 "@type": "ListItem",
-    //                 "position": 1,
-    //                 "name": "Trang chủ",
-    //                 "item": typeof window !== 'undefined' ? window.location.origin : ""
-    //             },
-    //             {
-    //                 "@type": "ListItem",
-    //                 "position": 2,
-    //                 "name": "Điện thoại",
-    //                 "item": typeof window !== 'undefined' ? window.location.href : ""
-    //             }
-    //         ]
-    //     };
-    //
-    //     // Product List Schema
-    //     const productListSchema = {
-    //         "@context": "https://schema.org",
-    //         "@type": "ItemList",
-    //         "itemListElement": products.map((item: any, index: number) => ({
-    //             "@type": "ListItem",
-    //             "position": index + 1,
-    //             "item": {
-    //                 "@type": "Product",
-    //                 "name": item.name,
-    //                 "image": item.images?.find((img: any) => img.is_main)?.url,
-    //                 "offers": {
-    //                     "@type": "Offer",
-    //                     "price": item.price,
-    //                     "priceCurrency": "VND",
-    //                     "availability": "https://schema.org/InStock"
-    //                 }
-    //             }
-    //         }))
-    //     };
-    //
-    //     const addSchema = (id: string, schema: any) => {
-    //         let script = document.getElementById(id) as HTMLScriptElement | null;
-    //
-    //         if (!script) {
-    //             script = document.createElement("script") as HTMLScriptElement;
-    //             script.id = id;
-    //             script.type = "application/ld+json";
-    //             document.head.appendChild(script);
-    //         }
-    //
-    //         script.textContent = JSON.stringify(schema);
-    //     };
-    //
-    //     addSchema('breadcrumb-schema', breadcrumbSchema);
-    //     addSchema('product-list-schema', productListSchema);
-    //
-    //     // Cleanup
-    //     return () => {
-    //         document.getElementById('breadcrumb-schema')?.remove();
-    //         document.getElementById('product-list-schema')?.remove();
-    //     };
-    // }, [products]);
 
-    // if (!isLoading && allProducts.length === 0) return null;
 
     const normalizeName = (name: string) => name.toLowerCase();
 
