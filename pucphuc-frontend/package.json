@@ -1,0 +1,42 @@
+{
+  "name": "nhattanstore-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "postbuild": "next-sitemap"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.90.7",
+    "antd": "^5.28.1",
+    "axios": "^1.13.2",
+    "framer-motion": "^12.23.24",
+    "i": "^0.3.7",
+    "js-cookie": "^3.0.5",
+    "jwt-decode": "^4.0.0",
+    "lucide": "^0.552.0",
+    "lucide-react": "^0.552.0",
+    "moment": "^2.30.1",
+    "next": "16.0.10",
+    "next-sitemap": "^4.2.3",
+    "npm": "^11.6.2",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "sonner": "^2.0.7",
+    "swiper": "^12.0.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/js-cookie": "^3.0.6",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.0.1",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}

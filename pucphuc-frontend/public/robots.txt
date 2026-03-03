@@ -1,0 +1,9 @@
+# *
+User-agent: *
+Allow: /
+
+# Host
+Host: https://nhuttanstore.com
+
+# Sitemaps
+Sitemap: https://nhuttanstore.com/sitemap.xml
